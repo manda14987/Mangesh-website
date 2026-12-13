@@ -4,36 +4,34 @@ import { SectionHeading } from './ui/SectionHeading'
 
 export function Methodology() {
   return (
-    <section id="methodology" className="bg-ice py-20 sm:py-24">
-      <div className="section-shell">
-        <SectionHeading
-          eyebrow="Learning Methodology"
-          title="A Clear Path From Understanding to Improvement"
-          description="Every learner follows a structured process that balances learning with consistent speaking practice."
-        />
-
-        <div className="relative mt-14">
-          <div
-            className="pointer-events-none absolute left-5 top-0 bottom-0 w-px bg-royal/20 md:left-0 md:right-0 md:top-8 md:h-px md:w-auto"
-            aria-hidden="true"
+    <section id="methodology" className="relative overflow-hidden bg-[#0c1220] py-20 sm:py-28">
+      <div className="pointer-events-none absolute left-0 top-20 h-64 w-64 rounded-full bg-gold/10 blur-[90px]" aria-hidden="true" />
+      <div className="section-shell relative">
+        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <SectionHeading
+            eyebrow="Learning Experience"
+            title="How Students Learn and Improve Communication"
+            description="Every learner follows a structured process that balances guided instruction with consistent speaking practice, so communication skills improve through use."
+            align="left"
+            light
           />
 
-          <ol className="grid gap-8 md:grid-cols-4 md:gap-6">
+          <ol className="space-y-4">
             {siteConfig.methodology.map((step, index) => (
               <motion.li
                 key={step.step}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                className="relative pl-12 md:pl-0 md:pt-0"
+                transition={{ duration: 0.4, delay: index * 0.06 }}
+                className="glass-card grid grid-cols-[4.5rem_1fr] gap-4 rounded-2xl p-5"
               >
-                <div className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full border-4 border-ice bg-royal text-sm font-bold text-white md:relative md:mx-auto">
-                  {step.step}
-                </div>
-                <div className="md:mt-6 md:text-center">
-                  <h3 className="text-lg font-semibold text-navy">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
+                <span className="font-display text-3xl text-gold">{step.step}</span>
+                <div>
+                  <h3 className="text-2xl text-white">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65 sm:text-base">
+                    {step.description}
+                  </p>
                 </div>
               </motion.li>
             ))}

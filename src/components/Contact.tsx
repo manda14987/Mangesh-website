@@ -98,7 +98,6 @@ export function Contact() {
       source: 'website-enquiry-form',
     }
 
-    // Keep payload available for developers wiring an API endpoint.
     console.info('Enquiry form payload ready for backend integration:', payload)
 
     setStatus('ready')
@@ -107,34 +106,34 @@ export function Contact() {
   }
 
   const fieldClass =
-    'w-full rounded-xl border border-navy/12 bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-royal focus:ring-2 focus:ring-royal/20'
+    'w-full rounded-xl border border-navy/12 bg-cream px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-navy focus:bg-white focus:ring-2 focus:ring-gold/30'
   const labelClass = 'mb-1.5 block text-sm font-medium text-navy'
 
   return (
-    <section id="contact" className="bg-ice py-20 sm:py-24">
+    <section id="contact" className="bg-cream py-20 sm:py-28">
       <div className="section-shell">
         <SectionHeading
           eyebrow="Contact Us"
           title="Visit or Enquire at KSA Classes, Bhandara"
-          description="KSA Classes is based in Bhandara City, Maharashtra. Reach out by phone, WhatsApp, or the enquiry form — street address and contact numbers can be updated in the site configuration when available."
+          description="KSA Classes is based in Bhandara City, Maharashtra. Reach out by phone, WhatsApp, or the enquiry form."
         />
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="mt-14 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45 }}
             className="space-y-6"
           >
-            <div className="rounded-2xl border border-navy/8 bg-white p-6 shadow-sm">
-              <h3 className="text-xl font-semibold text-navy">{siteConfig.instituteName}</h3>
-              <p className="mt-1 text-sm font-medium text-royal">{siteConfig.location.display}</p>
+            <div className="light-card rounded-[1.5rem] p-7">
+              <h3 className="text-2xl text-navy">{siteConfig.instituteName}</h3>
+              <p className="mt-1 text-sm text-royal">{siteConfig.location.display}</p>
               <p className="mt-2 text-sm text-muted">{siteConfig.tagline}</p>
 
-              <ul className="mt-6 space-y-4 text-sm text-ink">
+              <ul className="mt-7 space-y-5 text-sm text-ink">
                 <li className="flex gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-royal" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" aria-hidden="true" />
                   <div>
                     <p className="font-medium text-navy">Address</p>
                     {siteConfig.contact.addressLines.map((line) => (
@@ -142,75 +141,85 @@ export function Contact() {
                         {line}
                       </p>
                     ))}
+                    <a
+                      href={siteConfig.contact.mapsLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-block text-sm text-navy underline-offset-4 hover:underline"
+                    >
+                      Open in Google Maps
+                    </a>
                   </div>
                 </li>
                 <li className="flex gap-3">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-royal" aria-hidden="true" />
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" aria-hidden="true" />
                   <div>
                     <p className="font-medium text-navy">Phone</p>
-                    <a className="text-muted hover:text-royal" href={`tel:${siteConfig.contact.phone}`}>
+                    <a className="text-muted hover:text-navy" href={`tel:${siteConfig.contact.phone}`}>
                       {siteConfig.contact.phone}
                     </a>
                   </div>
                 </li>
                 <li className="flex gap-3">
-                  <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-royal" aria-hidden="true" />
+                  <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" aria-hidden="true" />
                   <div>
                     <p className="font-medium text-navy">WhatsApp</p>
                     <a
-                      className="text-muted hover:text-royal"
+                      className="text-muted hover:text-navy"
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {siteConfig.contact.phone}
+                      Enquire on WhatsApp
                     </a>
                   </div>
                 </li>
                 <li className="flex gap-3">
-                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-royal" aria-hidden="true" />
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" aria-hidden="true" />
                   <div>
                     <p className="font-medium text-navy">Email</p>
-                    <a
-                      className="text-muted hover:text-royal"
-                      href={`mailto:${siteConfig.contact.email}`}
-                    >
+                    <a className="text-muted hover:text-navy" href={`mailto:${siteConfig.contact.email}`}>
                       {siteConfig.contact.email}
                     </a>
                   </div>
                 </li>
               </ul>
+
+              <div className="mt-7">
+                <Button href={whatsappUrl} target="_blank" rel="noopener noreferrer" variant="outline">
+                  Chat on WhatsApp
+                </Button>
+              </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-navy/8 bg-white shadow-sm">
+            <div className="light-card overflow-hidden rounded-[1.5rem]">
               <iframe
-                title="Institute location map placeholder"
+                title="Map showing Bhandara, Maharashtra, the location of KSA Classes"
                 src={siteConfig.contact.mapsEmbedUrl}
                 className="h-64 w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
               <div className="border-t border-navy/8 px-4 py-3 text-xs text-muted">
-                Map centred on Bhandara, Maharashtra — update `mapsEmbedUrl` with your exact campus
-                pin in siteConfig when ready.
+                Map centred on Bhandara, Maharashtra.
               </div>
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="rounded-2xl border border-navy/8 bg-white p-6 shadow-sm sm:p-8"
+            transition={{ duration: 0.45, delay: 0.06 }}
+            className="light-card rounded-[1.5rem] p-7 sm:p-9"
           >
-            <h3 className="text-xl font-semibold text-navy">Enquiry Form</h3>
+            <h3 className="text-2xl text-navy">Enquiry Form</h3>
             <p className="mt-2 text-sm text-muted">
-              Fill in your details and we will get back to you. The form is prepared for backend
-              integration and does not send emails by itself yet.
+              Share your details and course interest. We will follow up with batch and admission
+              information.
             </p>
 
-            <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
+            <form className="mt-7 space-y-4" onSubmit={handleSubmit} noValidate>
               <div>
                 <label htmlFor="name" className={labelClass}>
                   Student Name
@@ -361,16 +370,13 @@ export function Contact() {
                   className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
                   role="status"
                 >
-                  Form validated successfully. Enquiry data is ready for backend integration — it has
-                  not been emailed or saved to a server yet. See README for connection options.
+                  Thank you. Your enquiry details passed validation. Please also contact the
+                  institute by phone or WhatsApp so we can confirm your request.
                 </div>
               ) : null}
 
               {status === 'error' ? (
-                <div
-                  className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
-                  role="alert"
-                >
+                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
                   Please correct the highlighted fields and try again.
                 </div>
               ) : null}

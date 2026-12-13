@@ -45,20 +45,20 @@ export function Footer() {
   ]
 
   return (
-    <footer className="border-t border-navy/10 bg-navy text-white">
-      <div className="section-shell grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="lg:col-span-1">
-          <p className="text-lg font-bold">{siteConfig.footer.copyrightName}</p>
+    <footer className="bg-navy-deep text-white">
+      <div className="section-shell grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p className="font-display text-2xl">{siteConfig.footer.copyrightName}</p>
           <p className="mt-3 text-sm leading-relaxed text-white/70">{siteConfig.footer.description}</p>
-          <div className="mt-5 flex gap-3">
+          <div className="mt-6 flex gap-3">
             {socialLinks.map(({ label, href, Icon }) => (
               <a
                 key={label}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${label} (update link in siteConfig)`}
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/8 text-white transition hover:bg-gold hover:text-navy"
+                aria-label={label}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-gold hover:text-gold"
               >
                 <Icon className="h-4 w-4" />
               </a>
@@ -67,7 +67,9 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-gold">Quick Links</h3>
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
+            Quick Links
+          </h3>
           <ul className="mt-4 space-y-2.5">
             {siteConfig.navItems.map((item) => (
               <li key={item.href}>
@@ -80,7 +82,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-gold">Courses</h3>
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">Courses</h3>
           <ul className="mt-4 space-y-2.5">
             {siteConfig.courses.map((course) => (
               <li key={course.id}>
@@ -93,7 +95,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-gold">Contact</h3>
+          <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">Contact</h3>
           <ul className="mt-4 space-y-2.5 text-sm text-white/75">
             <li>{siteConfig.contact.address}</li>
             <li>
@@ -111,9 +113,14 @@ export function Footer() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-gold hover:text-gold-dark"
+                className="text-gold hover:text-white"
               >
                 Chat on WhatsApp
+              </a>
+            </li>
+            <li>
+              <a href="#contact" className="text-gold hover:text-white">
+                Enquire Now
               </a>
             </li>
           </ul>

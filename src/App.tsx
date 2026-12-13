@@ -5,6 +5,7 @@ import { Courses } from './components/Courses'
 import { CTABanner } from './components/CTABanner'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
+import { Marquee } from './components/Marquee'
 import { Methodology } from './components/Methodology'
 import { Navbar } from './components/Navbar'
 import { Testimonials } from './components/Testimonials'
@@ -13,16 +14,17 @@ import { WhyChooseUs } from './components/WhyChooseUs'
 
 function App() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#070b14]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-navy focus:shadow"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:text-navy focus:shadow"
       >
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" className="pb-4">
         <Hero />
+        <Marquee />
         <About />
         <AudienceGroups />
         <Courses />

@@ -5,32 +5,35 @@ import { getWhatsAppUrl } from '../utils/whatsapp'
 import { Button } from './ui/Button'
 
 export function CTABanner() {
-  const joinUrl = getWhatsAppUrl(siteConfig.whatsappMessages.join)
   const demoUrl = getWhatsAppUrl(siteConfig.whatsappMessages.demo)
 
   return (
-    <section className="relative overflow-hidden bg-navy py-16 sm:py-20" aria-labelledby="cta-heading">
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute -left-20 top-0 h-64 w-64 rounded-full bg-royal blur-3xl" />
-        <div className="absolute -right-16 bottom-0 h-56 w-56 rounded-full bg-gold/40 blur-3xl" />
+    <section className="relative overflow-hidden bg-[#070b14] py-20 sm:py-24" aria-labelledby="cta-heading">
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="absolute left-10 top-0 h-56 w-56 rounded-full bg-gold/20 blur-[90px]" />
+        <div className="absolute bottom-0 right-10 h-56 w-56 rounded-full bg-gold/10 blur-[90px]" />
       </div>
-
       <div className="section-shell relative">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto max-w-3xl text-center"
+          transition={{ duration: 0.45 }}
+          className="glass-card grid items-end gap-8 rounded-[1.8rem] p-8 lg:grid-cols-[1.2fr_0.8fr] lg:p-12"
         >
-          <h2 id="cta-heading" className="text-3xl font-bold text-white sm:text-4xl">
-            {siteConfig.cta.heading}
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-white/80 sm:text-lg">
-            {siteConfig.cta.supporting}
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button href={joinUrl} target="_blank" rel="noopener noreferrer" variant="gold" size="lg">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold">
+              {siteConfig.tagline}
+            </p>
+            <h2 id="cta-heading" className="mt-4 max-w-3xl text-3xl text-white sm:text-5xl">
+              {siteConfig.cta.heading}
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
+              {siteConfig.cta.supporting}
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
+            <Button href="#contact" variant="gold" size="lg" className="w-full">
               {siteConfig.cta.primaryCta}
             </Button>
             <Button
@@ -39,6 +42,7 @@ export function CTABanner() {
               rel="noopener noreferrer"
               variant="white"
               size="lg"
+              className="w-full"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               {siteConfig.cta.secondaryCta}

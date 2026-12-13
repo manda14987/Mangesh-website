@@ -23,25 +23,24 @@ type ButtonAsLink = SharedProps &
 type ButtonProps = ButtonAsButton | ButtonAsLink
 
 const variantClasses: Record<Variant, string> = {
-  primary:
-    'bg-royal text-white hover:bg-royal-dark shadow-sm shadow-royal/25 border border-transparent',
-  secondary:
-    'bg-navy text-white hover:bg-navy-deep shadow-sm shadow-navy/20 border border-transparent',
-  gold: 'bg-gold text-navy hover:bg-gold-dark shadow-sm shadow-gold/30 border border-transparent font-semibold',
+  primary: 'bg-navy text-white hover:bg-navy-deep border border-transparent',
+  secondary: 'bg-navy text-white hover:bg-navy-deep border border-transparent',
+  gold: 'bg-gold text-navy-deep hover:bg-gold-dark border border-transparent font-semibold gold-glow',
   outline:
-    'bg-transparent text-navy border border-navy/20 hover:border-royal hover:text-royal',
+    'bg-transparent text-navy border border-navy/15 hover:border-navy hover:bg-navy hover:text-white',
   ghost: 'bg-transparent text-navy hover:bg-ice border border-transparent',
-  white: 'bg-white text-navy hover:bg-ice border border-white/80 shadow-sm',
+  white:
+    'bg-white/8 text-white border border-white/20 hover:bg-white hover:text-navy-deep backdrop-blur-md',
 }
 
 const sizeClasses: Record<Size, string> = {
   sm: 'px-4 py-2 text-sm',
-  md: 'px-5 py-2.5 text-sm sm:text-base',
-  lg: 'px-6 py-3 text-base',
+  md: 'px-5 py-2.5 text-sm',
+  lg: 'px-6 py-3 text-sm sm:text-base',
 }
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed'
+  'inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed'
 
 export function Button(props: ButtonProps) {
   const {

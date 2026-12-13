@@ -103,10 +103,10 @@ export const siteConfig = {
     heading: 'English Speaking & Personality Development Classes in Bhandara',
     supporting:
       'Whether you are a student, job seeker, working professional, or homemaker, KSA Classes helps you improve your English communication, develop confidence, and build a better personality.',
-    primaryCta: 'Join KSA Classes',
-    secondaryCta: 'Book a Free Demo Class',
+    primaryCta: 'Enquire Now',
+    secondaryCta: 'Explore Our Courses',
     image:
-      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80',
+      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=75',
     imageAlt: 'Learners practising spoken English communication in a classroom setting',
     highlights: [
       'Courses for All Age Groups',
@@ -119,6 +119,8 @@ export const siteConfig = {
     heading: 'Helping You Communicate Better and Grow Confidently',
     intro:
       'KSA Classes is an English Spoken and Personality Development Institute in Bhandara, Maharashtra. We help people of all ages improve English communication, build confidence, develop personality, and strengthen professional skills through practical, interactive learning.',
+    philosophy:
+      'Our learning approach is practical and learner-centred. Communication grows through guided instruction, speaking practice, and supportive feedback, with equal attention to confidence and personality.',
     points: [
       'Practical learning approach focused on everyday and professional communication',
       'Beginner-friendly training for learners from different educational backgrounds',
@@ -128,7 +130,7 @@ export const siteConfig = {
       'A supportive learning environment that welcomes every age group',
     ],
     image:
-      'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1400&q=80',
+      'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=75',
     imageAlt: 'Interactive communication training session at a learning institute',
     focusCard:
       'English communication and personality growth for learners of all ages in Bhandara.',
@@ -394,10 +396,10 @@ export const siteConfig = {
   ] as TestimonialPlaceholder[],
 
   cta: {
-    heading: 'Join KSA Classes and Start Speaking with Confidence',
+    heading: 'Begin Your Journey Towards Confident Communication',
     supporting:
-      'Take the first step towards better English, stronger communication, and a confident personality in Bhandara.',
-    primaryCta: 'Join KSA Classes',
+      'Students, parents, and professionals can enquire about courses, batch timings, and a free demo class at KSA Classes in Bhandara.',
+    primaryCta: 'Enquire Now',
     secondaryCta: 'Book a Free Demo Class',
   },
 
