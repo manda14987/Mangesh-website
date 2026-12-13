@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { siteConfig } from '../config/siteConfig'
 import { getWhatsAppUrl } from '../utils/whatsapp'
+import { HeroScene } from './HeroScene'
 import { Button } from './ui/Button'
 
 export function Hero() {
@@ -20,16 +21,18 @@ export function Hero() {
       <div className="absolute inset-0 bg-[#0b2344]/72 lg:bg-transparent" />
       <div className="absolute inset-y-0 left-0 hidden w-[58%] bg-gradient-to-r from-[#0b2344] via-[#0b2344]/96 to-transparent lg:block" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#081a33]/35 via-transparent to-transparent lg:hidden" />
+      <HeroScene />
 
-      <div className="section-shell relative grid min-h-[560px] items-center gap-8 py-14 lg:min-h-[620px] lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="section-shell relative z-10 grid min-h-[560px] items-center gap-8 py-14 lg:min-h-[640px] lg:grid-cols-[1.05fr_0.95fr]">
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: 'easeOut' }}
           className="max-w-xl"
         >
-          <p className="text-sm font-semibold text-white/85">
-            English Speaking & Personality Development
+          <p className="text-sm font-semibold text-gold">{siteConfig.instituteName}</p>
+          <p className="mt-2 text-sm font-semibold tracking-[0.16em] text-white/85 uppercase">
+            {siteConfig.tagline}
           </p>
           <h1 className="mt-3 text-[2.5rem] leading-[1.05] text-white sm:text-5xl lg:text-[3.6rem]">
             Speak Confidently,
@@ -41,6 +44,7 @@ export function Hero() {
             {siteConfig.hero.supporting}
           </p>
           <p className="mt-3 text-sm font-semibold text-gold">{siteConfig.hero.heading}</p>
+          <p className="mt-2 text-sm text-white/75">{siteConfig.supportingTagline}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button href="#contact" variant="gold" size="lg">
@@ -68,11 +72,12 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.12 }}
           className="hidden lg:block"
         >
-          <div className="ml-auto max-w-sm rounded-2xl border border-white/20 bg-white/95 p-5 text-navy shadow-[0_24px_50px_-28px_rgba(0,0,0,0.55)]">
+          <div className="depth-card ml-auto max-w-sm rounded-2xl border border-white/20 bg-white/95 p-5 text-navy shadow-[0_24px_50px_-28px_rgba(0,0,0,0.55)]">
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-dark">
-              KSA Classes · Bhandara
+              {siteConfig.instituteName}
             </p>
             <p className="mt-2 text-lg font-extrabold leading-snug">{siteConfig.tagline}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{siteConfig.meaning}</p>
             <ul className="mt-4 space-y-2">
               {siteConfig.hero.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-ink">
@@ -85,7 +90,7 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <ul className="section-shell relative flex flex-wrap gap-2 pb-16 pr-16 lg:hidden">
+      <ul className="section-shell relative z-10 flex flex-wrap gap-2 pb-16 pr-16 lg:hidden">
         {siteConfig.hero.highlights.map((item) => (
           <li
             key={item}

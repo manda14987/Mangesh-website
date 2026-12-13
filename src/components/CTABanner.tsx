@@ -15,7 +15,7 @@ export function CTABanner() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45 }}
-          className="grid overflow-hidden rounded-[1.6rem] bg-navy text-white lg:grid-cols-[1.15fr_0.85fr]"
+          className="depth-card grid overflow-hidden rounded-[1.6rem] bg-navy text-white lg:grid-cols-[1.15fr_0.85fr]"
         >
           <div className="p-8 sm:p-10">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">

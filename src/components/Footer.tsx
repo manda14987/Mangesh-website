@@ -53,12 +53,13 @@ export function Footer() {
               KSA
             </span>
             <div>
-              <p className="text-lg font-extrabold leading-none">{siteConfig.footer.copyrightName}</p>
-              <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-white/60">Speak · Learn · Grow</p>
+              <p className="text-base font-extrabold leading-snug">{siteConfig.footer.copyrightName}</p>
+              <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-gold">{siteConfig.tagline}</p>
             </div>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-white/70">{siteConfig.footer.description}</p>
-          <p className="mt-3 text-sm font-semibold text-gold">{siteConfig.tagline}</p>
+          <p className="mt-3 text-sm font-semibold text-gold">{siteConfig.meaning}</p>
+          <p className="mt-1 text-sm text-white/70">{siteConfig.supportingTagline}</p>
         </div>
 
         <div>
@@ -108,7 +109,7 @@ export function Footer() {
           <p>
             © {year} {siteConfig.footer.copyrightName}. All rights reserved.
           </p>
-          <p>KSA Classes · Bhandara, Maharashtra</p>
+          <p>{siteConfig.instituteName} · Bhandara, Maharashtra</p>
         </div>
       </div>
     </footer>

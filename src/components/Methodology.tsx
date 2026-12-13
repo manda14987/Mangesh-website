@@ -7,7 +7,7 @@ export function Methodology() {
     <section id="methodology" className="bg-white py-16 sm:py-20">
       <div className="section-shell">
         <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="overflow-hidden rounded-[1.6rem]">
+          <div className="depth-card overflow-hidden rounded-[1.6rem]">
             <img
               src="/images/learning.jpg"
               alt="Learners practising conversation together"

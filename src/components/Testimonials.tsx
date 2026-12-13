@@ -29,7 +29,7 @@ export function Testimonials() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.4, delay: index * 0.05 }}
-                className="light-card flex h-full flex-col rounded-2xl p-6 lg:flex-row lg:items-start lg:gap-5"
+                className="light-card depth-card flex h-full flex-col rounded-2xl p-6 lg:flex-row lg:items-start lg:gap-5"
               >
                 <Quote className="h-7 w-7 shrink-0 text-gold" aria-hidden="true" />
                 <div>

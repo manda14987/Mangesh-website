@@ -12,6 +12,7 @@ import type { Course } from '../../config/siteConfig'
 import { siteConfig } from '../../config/siteConfig'
 import { getWhatsAppUrl } from '../../utils/whatsapp'
 import { Button } from './Button'
+import { TiltCard } from './TiltCard'
 
 const iconMap: Record<Course['icon'], LucideIcon> = {
   beginner: MessageCircle,
@@ -41,12 +42,13 @@ export function CourseCard({ course, index = 0 }: CourseCardProps) {
   const enquireUrl = getWhatsAppUrl(siteConfig.whatsappMessages.course(course.title))
 
   return (
+    <TiltCard className="h-full">
     <motion.article
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="light-card group flex h-full flex-col rounded-2xl p-6 transition duration-300 hover:-translate-y-1"
+      className="light-card depth-card group flex h-full flex-col rounded-2xl p-6"
     >
       <div className={`flex h-12 w-12 items-center justify-center rounded-full ${toneMap[course.icon]}`}>
         <Icon className="h-5 w-5" aria-hidden="true" />
@@ -79,5 +81,6 @@ export function CourseCard({ course, index = 0 }: CourseCardProps) {
         </Button>
       </div>
     </motion.article>
+    </TiltCard>
   )
 }

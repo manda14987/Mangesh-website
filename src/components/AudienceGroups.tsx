@@ -46,7 +46,7 @@ export function AudienceGroups() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: index * 0.04 }}
-                className="light-card flex h-full flex-col rounded-2xl p-5 transition duration-300 hover:-translate-y-1"
+                className="light-card depth-card flex h-full flex-col rounded-2xl p-5 transition duration-300 hover:-translate-y-1"
               >
                 <div className={`flex h-11 w-11 items-center justify-center rounded-full ${tones[index]}`}>
                   <Icon className="h-5 w-5" aria-hidden="true" />

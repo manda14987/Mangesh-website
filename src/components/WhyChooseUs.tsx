@@ -43,7 +43,7 @@ export function WhyChooseUs() {
           <SectionHeading
             eyebrow="Why Choose Us"
             title="Your Success is Our Priority"
-            description="KSA Classes focuses on practical speaking, confidence building, and skills you can use in school, college, interviews, work, and daily life."
+            description={`${siteConfig.instituteName} focuses on practical speaking, confidence building, and skills you can use in school, college, interviews, work, and daily life.`}
             align="left"
           />
           <p className="hidden max-w-xs text-right font-display text-2xl italic leading-tight text-navy/70 lg:block">
@@ -61,7 +61,7 @@ export function WhyChooseUs() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: index * 0.03 }}
-                className="light-card rounded-2xl p-5 transition duration-300 hover:-translate-y-1"
+                className="light-card depth-card rounded-2xl p-5 transition duration-300 hover:-translate-y-1"
               >
                 <div className={`flex h-11 w-11 items-center justify-center rounded-full ${tones[index]}`}>
                   <Icon className="h-5 w-5" aria-hidden="true" />

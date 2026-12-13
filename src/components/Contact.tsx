@@ -115,7 +115,7 @@ export function Contact() {
         <SectionHeading
           eyebrow="Contact Us"
           title="Let's Connect"
-          description="KSA Classes is based in Bhandara City, Maharashtra. Reach out by phone, WhatsApp, or the enquiry form."
+          description={`${siteConfig.instituteName} is based in Bhandara City, Maharashtra. Reach out by phone, WhatsApp, or the enquiry form.`}
         />
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
@@ -129,9 +129,10 @@ export function Contact() {
             <div className="light-card rounded-[1.5rem] p-7">
               <h3 className="text-2xl text-navy">{siteConfig.instituteName}</h3>
               <p className="mt-1 text-sm text-royal">{siteConfig.location.display}</p>
-              <p className="mt-2 text-sm text-muted">{siteConfig.tagline}</p>
+              <p className="mt-2 text-sm font-semibold text-navy">{siteConfig.tagline}</p>
+              <p className="mt-1 text-sm text-muted">{siteConfig.meaning}</p>
 
-              <ul className="mt-7 space-y-5 text-sm text-ink">
+              <ul className="mt-7 space-y-5 pr-14 text-sm text-ink sm:pr-0">
                 <li className="flex gap-3">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" aria-hidden="true" />
                   <div>

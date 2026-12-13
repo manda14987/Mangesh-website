@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { siteConfig } from '../config/siteConfig'
@@ -7,6 +7,7 @@ import { Button } from './ui/Button'
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('#home')
+  const pendingHash = useRef('')
 
   useEffect(() => {
     const onScroll = () => {
@@ -24,6 +25,17 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    if (!open && pendingHash.current) {
+      const href = pendingHash.current
+      pendingHash.current = ''
+      window.setTimeout(() => {
+        const target = document.getElementById(href.slice(1))
+        if (!target) return
+        const top = target.getBoundingClientRect().top + window.scrollY - 88
+        window.scrollTo({ top, behavior: 'smooth' })
+        history.replaceState(null, '', href)
+      }, 120)
+    }
     return () => {
       document.body.style.overflow = ''
     }
@@ -31,19 +43,25 @@ export function Navbar() {
 
   const closeMenu = () => setOpen(false)
 
+  const goToSection = (href: string) => {
+    pendingHash.current = href
+    setOpen(false)
+  }
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-navy shadow-[0_10px_30px_-20px_rgba(8,26,51,0.9)]">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-navy/95 shadow-[0_10px_30px_-20px_rgba(8,26,51,0.9)] backdrop-blur-md">
       <nav className="section-shell flex h-[4.4rem] items-center gap-4 lg:gap-6" aria-label="Primary">
         <a href="#home" className="flex min-w-0 shrink items-center gap-3" onClick={closeMenu}>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold text-[11px] font-extrabold tracking-[0.08em] text-navy">
+          <span className="logo-3d flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold text-[11px] font-extrabold tracking-[0.08em] text-navy">
             KSA
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-base font-extrabold leading-none text-white">
-              {siteConfig.logoText}
+            <span className="block truncate text-sm font-extrabold leading-none text-white sm:text-base">
+              <span className="sm:hidden">{siteConfig.shortName}</span>
+              <span className="hidden sm:inline">{siteConfig.logoText}</span>
             </span>
-            <span className="mt-1 hidden truncate text-[10px] font-medium uppercase tracking-[0.14em] text-white/60 xl:block">
-              Speak · Learn · Grow
+            <span className="mt-1 hidden truncate text-[10px] font-medium uppercase tracking-[0.14em] text-gold xl:block">
+              {siteConfig.navSubtitle}
             </span>
           </span>
         </a>
@@ -97,7 +115,10 @@ export function Navbar() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    onClick={closeMenu}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      goToSection(item.href)
+                    }}
                     className="block px-1 py-3 text-base font-semibold text-white hover:text-gold"
                   >
                     {item.label}
@@ -105,7 +126,15 @@ export function Navbar() {
                 </li>
               ))}
               <li className="pt-2">
-                <Button href="#contact" variant="gold" className="w-full" onClick={closeMenu}>
+                <Button
+                  href="#contact"
+                  variant="gold"
+                  className="w-full"
+                  onClick={(event) => {
+                    event.preventDefault()
+                    goToSection('#contact')
+                  }}
+                >
                   Enquire Now
                 </Button>
               </li>

@@ -70,6 +70,72 @@ h3,
   box-shadow: 0 10px 24px -12px rgba(240, 180, 41, 0.8);
 }
 
+.site-3d {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(240, 180, 41, 0.08), transparent 28%),
+    radial-gradient(circle at 88% 8%, rgba(13, 39, 72, 0.06), transparent 24%),
+    #ffffff;
+}
+
+.hero-scene {
+  pointer-events: none;
+  position: absolute;
+  right: 3%;
+  top: 5.4rem;
+  z-index: 3;
+  width: 250px;
+  height: 200px;
+  opacity: 0.95;
+}
+
+.hero-scene canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.logo-3d {
+  transform: perspective(400px) rotateY(-16deg) rotateX(8deg);
+  box-shadow: 4px 6px 0 rgba(8, 26, 51, 0.35);
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 180ms ease;
+  height: 100%;
+}
+
+.depth-card {
+  transform: perspective(1000px) rotateX(1.5deg);
+  box-shadow:
+    0 18px 30px -22px rgba(13, 39, 72, 0.55),
+    0 10px 0 rgba(13, 39, 72, 0.04);
+}
+
+.scene-depth {
+  perspective: 1200px;
+}
+
+@media (max-width: 1023px) {
+  .hero-scene {
+    top: auto;
+    right: -12%;
+    bottom: 4%;
+    width: 220px;
+    height: 180px;
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .depth-card,
+  .logo-3d {
+    transform: none;
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

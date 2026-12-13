@@ -41,11 +41,13 @@ export type AudienceGroup = {
  * student results, or testimonials until real details are available.
  */
 export const siteConfig = {
-  instituteName: 'KSA Classes',
+  instituteName: "Mangesh Badwaik Sir's KSA Classes",
   shortName: 'KSA Classes',
-  tagline: 'Speak with Confidence. Grow with Personality. Succeed in Life.',
-  navSubtitle: 'English Spoken & Personality Development | Bhandara',
-  logoText: 'KSA Classes',
+  tagline: 'Knowledge. Skills. Ability.',
+  supportingTagline: 'Speak with Confidence. Grow with Personality. Succeed in Life.',
+  meaning: 'KSA stands for Knowledge, Skills, Ability.',
+  navSubtitle: 'Knowledge · Skills · Ability',
+  logoText: "Mangesh Badwaik Sir's KSA Classes",
   location: {
     city: 'Bhandara City',
     state: 'Maharashtra',
@@ -54,7 +56,7 @@ export const siteConfig = {
     display: 'Bhandara City, Maharashtra, India',
   },
   positioning:
-    'KSA Classes is an English Spoken and Personality Development Institute in Bhandara, focused on helping people of all ages improve their English communication, confidence, personality, and professional skills.',
+    "Mangesh Badwaik Sir's KSA Classes is an English Spoken and Personality Development Institute in Bhandara. KSA stands for Knowledge, Skills, Ability. The classes help people of all ages improve their English communication, confidence, personality, and professional skills.",
 
   contact: {
     /** Keep as placeholder until a real number is provided */
@@ -84,11 +86,11 @@ export const siteConfig = {
 
   whatsappMessages: {
     general:
-      'Hello, I am interested in joining KSA Classes for English Spoken and Personality Development in Bhandara. Please share the course details.',
-    join: 'Hello, I would like to join KSA Classes in Bhandara. Please share the admission process, fees, and available batch timings.',
-    demo: 'Hello, I would like to book a free demo class at KSA Classes in Bhandara. Please share the available timings.',
+      "Hello, I am interested in joining Mangesh Badwaik Sir's KSA Classes for English Spoken and Personality Development in Bhandara. Please share the course details.",
+    join: "Hello, I would like to join Mangesh Badwaik Sir's KSA Classes in Bhandara. Please share the admission process, fees, and available batch timings.",
+    demo: "Hello, I would like to book a free demo class at Mangesh Badwaik Sir's KSA Classes in Bhandara. Please share the available timings.",
     course: (courseTitle: string) =>
-      `Hello, I am interested in the "${courseTitle}" course at KSA Classes, Bhandara. Please share the fees, batch timings, and admission process.`,
+      `Hello, I am interested in the "${courseTitle}" course at Mangesh Badwaik Sir's KSA Classes, Bhandara. Please share the fees, batch timings, and admission process.`,
   },
 
   navItems: [
@@ -118,7 +120,7 @@ export const siteConfig = {
   about: {
     heading: 'Helping You Communicate Better and Grow Confidently',
     intro:
-      'KSA Classes is an English Spoken and Personality Development Institute in Bhandara, Maharashtra. We help people of all ages improve English communication, build confidence, develop personality, and strengthen professional skills through practical, interactive learning.',
+      "Mangesh Badwaik Sir's KSA Classes is an English Spoken and Personality Development Institute in Bhandara, Maharashtra. KSA stands for Knowledge, Skills, Ability. We help people of all ages improve English communication, build confidence, develop personality, and strengthen professional skills through practical, interactive learning.",
     philosophy:
       'Our learning approach is practical and learner-centred. Communication grows through guided instruction, speaking practice, and supportive feedback, with equal attention to confidence and personality.',
     points: [
@@ -404,8 +406,8 @@ export const siteConfig = {
 
   footer: {
     description:
-      'KSA Classes offers spoken English, personality development, communication skills, public speaking, and interview preparation for all age groups in Bhandara, Maharashtra.',
-    copyrightName: 'KSA Classes',
+      "Mangesh Badwaik Sir's KSA Classes offers spoken English, personality development, communication skills, public speaking, and interview preparation for all age groups in Bhandara, Maharashtra. KSA stands for Knowledge, Skills, Ability.",
+    copyrightName: "Mangesh Badwaik Sir's KSA Classes",
   },
 } as const
 
