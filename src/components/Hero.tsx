@@ -77,7 +77,9 @@ export function Hero() {
               {siteConfig.instituteName}
             </p>
             <p className="mt-2 text-lg font-extrabold leading-snug">{siteConfig.tagline}</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{siteConfig.meaning}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Practical spoken English classes for students, job seekers, professionals, and homemakers.
+            </p>
             <ul className="mt-4 space-y-2">
               {siteConfig.hero.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-ink">

@@ -9,7 +9,6 @@ import { Marquee } from './components/Marquee'
 import { MeaningStrip } from './components/MeaningStrip'
 import { Methodology } from './components/Methodology'
 import { Navbar } from './components/Navbar'
-import { Testimonials } from './components/Testimonials'
 import { WhatsAppButton } from './components/WhatsAppButton'
 import { WhyChooseUs } from './components/WhyChooseUs'
 
@@ -32,7 +31,6 @@ function App() {
         <About />
         <WhyChooseUs />
         <Methodology />
-        <Testimonials />
         <CTABanner />
         <Contact />
       </main>

@@ -59,22 +59,26 @@ export const siteConfig = {
     "Mangesh Badwaik Sir's KSA Classes is an English Spoken and Personality Development Institute in Bhandara. KSA stands for Knowledge, Skills, Ability. The classes help people of all ages improve their English communication, confidence, personality, and professional skills.",
 
   contact: {
-    /** Keep as placeholder until a real number is provided */
-    phone: '[Phone Number]',
+    phone: '8600454904',
+    phoneHref: '+918600454904',
     /** Digits only, with country code — used for wa.me links */
     whatsappNumber: '918408897624',
     whatsappDisplay: '8408897624',
-    email: '[Email Address]',
-    /** Street-level details stay configurable until confirmed */
-    address: '[Street / Landmark], Bhandara City, Maharashtra, India',
+    email: 'badwaikmangesh1@gmail.com',
+    batches: [
+      { id: 'morning', label: 'Morning', time: '8:00 AM to 12:00 PM' },
+      { id: 'evening', label: 'Evening', time: '4:00 PM to 7:00 PM' },
+    ],
+    address: 'Near Punjab National Bank, Bhandara 441904, Maharashtra, India',
     addressLines: [
-      '[Street / Landmark — update when available]',
-      'Bhandara City, Maharashtra',
-      'India',
+      'Near Punjab National Bank',
+      'Bhandara 441904',
+      'Maharashtra, India',
     ],
     mapsEmbedUrl:
-      'https://maps.google.com/maps?q=Bhandara%2C%20Maharashtra%2C%20India&t=&z=13&ie=UTF8&iwloc=&output=embed',
-    mapsLink: 'https://maps.google.com/?q=Bhandara,+Maharashtra,+India',
+      'https://maps.google.com/maps?q=Near%20Punjab%20National%20Bank%2C%20Bhandara%20441904%2C%20Maharashtra%2C%20India&t=&z=15&ie=UTF8&iwloc=&output=embed',
+    mapsLink:
+      'https://maps.google.com/?q=Near+Punjab+National+Bank,+Bhandara+441904,+Maharashtra,+India',
   },
 
   social: {
@@ -98,7 +102,6 @@ export const siteConfig = {
     { label: 'About Us', href: '#about' },
     { label: 'Courses', href: '#courses' },
     { label: 'Why Choose Us', href: '#why-us' },
-    { label: 'Testimonials', href: '#testimonials' },
     { label: 'Contact Us', href: '#contact' },
   ] as NavItem[],
 

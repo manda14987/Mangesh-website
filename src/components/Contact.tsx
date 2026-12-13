@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
-import { Mail, MapPin, Phone, MessageCircle } from 'lucide-react'
+import { Clock, Mail, MapPin, Phone, MessageCircle } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { siteConfig } from '../config/siteConfig'
 import { getWhatsAppUrl } from '../utils/whatsapp'
@@ -115,7 +115,7 @@ export function Contact() {
         <SectionHeading
           eyebrow="Contact Us"
           title="Let's Connect"
-          description={`${siteConfig.instituteName} is based in Bhandara City, Maharashtra. Reach out by phone, WhatsApp, or the enquiry form.`}
+          description={`${siteConfig.instituteName} is near Punjab National Bank, Bhandara 441904. Reach out by phone, WhatsApp, or the enquiry form.`}
         />
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
@@ -130,7 +130,9 @@ export function Contact() {
               <h3 className="text-2xl text-navy">{siteConfig.instituteName}</h3>
               <p className="mt-1 text-sm text-royal">{siteConfig.location.display}</p>
               <p className="mt-2 text-sm font-semibold text-navy">{siteConfig.tagline}</p>
-              <p className="mt-1 text-sm text-muted">{siteConfig.meaning}</p>
+              <p className="mt-1 text-sm text-muted">
+                Enquire about courses, batch timings, or a free demo class.
+              </p>
 
               <ul className="mt-7 space-y-5 pr-14 text-sm text-ink sm:pr-0">
                 <li className="flex gap-3">
@@ -156,7 +158,7 @@ export function Contact() {
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" aria-hidden="true" />
                   <div>
                     <p className="font-medium text-navy">Phone</p>
-                    <a className="text-muted hover:text-navy" href={`tel:${siteConfig.contact.phone}`}>
+                    <a className="text-muted hover:text-navy" href={`tel:${siteConfig.contact.phoneHref}`}>
                       {siteConfig.contact.phone}
                     </a>
                   </div>
@@ -179,9 +181,25 @@ export function Contact() {
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" aria-hidden="true" />
                   <div>
                     <p className="font-medium text-navy">Email</p>
-                    <a className="text-muted hover:text-navy" href={`mailto:${siteConfig.contact.email}`}>
-                      {siteConfig.contact.email}
+                    <a
+                      className="break-words text-muted hover:text-navy"
+                      href={`mailto:${siteConfig.contact.email}`}
+                    >
+                      {siteConfig.contact.email.split('@')[0]}@
+                      <wbr />
+                      {siteConfig.contact.email.split('@')[1]}
                     </a>
+                  </div>
+                </li>
+                <li className="flex gap-3">
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" aria-hidden="true" />
+                  <div>
+                    <p className="font-medium text-navy">Batch Timings</p>
+                    {siteConfig.contact.batches.map((batch) => (
+                      <p key={batch.id} className="text-muted">
+                        {batch.label}: {batch.time}
+                      </p>
+                    ))}
                   </div>
                 </li>
               </ul>
@@ -195,14 +213,14 @@ export function Contact() {
 
             <div className="light-card overflow-hidden rounded-[1.5rem]">
               <iframe
-                title="Map showing Bhandara, Maharashtra, the location of KSA Classes"
+                title="Map showing KSA Classes near Punjab National Bank, Bhandara 441904"
                 src={siteConfig.contact.mapsEmbedUrl}
                 className="h-64 w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
               <div className="border-t border-navy/8 px-4 py-3 text-xs text-muted">
-                Map centred on Bhandara, Maharashtra.
+                Near Punjab National Bank, Bhandara 441904.
               </div>
             </div>
           </motion.div>
@@ -330,11 +348,11 @@ export function Contact() {
                     aria-describedby={errors.timing ? 'timing-error' : undefined}
                   >
                     <option value="">Select timing</option>
-                    <option value="Morning">Morning</option>
-                    <option value="Afternoon">Afternoon</option>
-                    <option value="Evening">Evening</option>
-                    <option value="Weekend">Weekend</option>
-                    <option value="Flexible">Flexible / To be discussed</option>
+                    {siteConfig.contact.batches.map((batch) => (
+                      <option key={batch.id} value={`${batch.label}, ${batch.time}`}>
+                        {batch.label}, {batch.time}
+                      </option>
+                    ))}
                   </select>
                   {errors.timing ? (
                     <p id="timing-error" className="mt-1.5 text-sm text-red-600">

@@ -58,7 +58,9 @@ export function Footer() {
             </div>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-white/70">{siteConfig.footer.description}</p>
-          <p className="mt-3 text-sm font-semibold text-gold">{siteConfig.meaning}</p>
+          <p className="mt-3 text-sm font-semibold text-gold">
+            Spoken English and personality development for all age groups.
+          </p>
           <p className="mt-1 text-sm text-white/70">{siteConfig.supportingTagline}</p>
         </div>
 
@@ -79,8 +81,23 @@ export function Footer() {
           <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">Contact</h3>
           <ul className="mt-4 space-y-2 text-sm text-white/75">
             <li>{siteConfig.contact.address}</li>
-            <li>{siteConfig.contact.phone}</li>
-            <li>{siteConfig.contact.email}</li>
+            <li>
+              <a href={`tel:${siteConfig.contact.phoneHref}`} className="hover:text-white">
+                {siteConfig.contact.phone}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${siteConfig.contact.email}`} className="break-words hover:text-white">
+                {siteConfig.contact.email.split('@')[0]}@
+                <wbr />
+                {siteConfig.contact.email.split('@')[1]}
+              </a>
+            </li>
+            {siteConfig.contact.batches.map((batch) => (
+              <li key={batch.id}>
+                {batch.label}: {batch.time}
+              </li>
+            ))}
             <li>
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-gold hover:text-white">
                 WhatsApp {siteConfig.contact.whatsappDisplay}
