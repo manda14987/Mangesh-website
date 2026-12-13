@@ -1,40 +1,46 @@
-import { ArrowRight, MessageCircle, Sparkles, Users } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { siteConfig } from '../config/siteConfig'
 import { getWhatsAppUrl } from '../utils/whatsapp'
 import { Button } from './ui/Button'
 
-const highlightIcons = [Users, MessageCircle, Sparkles]
-
 export function Hero() {
   const demoUrl = getWhatsAppUrl(siteConfig.whatsappMessages.demo)
 
   return (
-    <section id="home" className="relative overflow-hidden bg-[#070b14] pt-[4.5rem] text-white">
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-gold/20 blur-[110px]" />
-        <div className="absolute right-0 top-24 h-96 w-96 rounded-full bg-[#3a2a12]/70 blur-[120px]" />
-        <div className="absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-gold/10 blur-[90px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.06),transparent_42%)]" />
-      </div>
+    <section id="home" className="relative isolate overflow-hidden bg-navy pt-[4.4rem] text-white">
+      <img
+        src={siteConfig.hero.image}
+        alt={siteConfig.hero.imageAlt}
+        className="absolute inset-y-0 right-0 h-full w-full object-cover object-[70%_center] lg:w-[62%]"
+        fetchPriority="high"
+        width={1600}
+        height={1000}
+      />
+      <div className="absolute inset-0 bg-[#0b2344]/72 lg:bg-transparent" />
+      <div className="absolute inset-y-0 left-0 hidden w-[58%] bg-gradient-to-r from-[#0b2344] via-[#0b2344]/96 to-transparent lg:block" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#081a33]/35 via-transparent to-transparent lg:hidden" />
 
-      <div className="section-shell relative grid items-center gap-12 py-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:py-20">
+      <div className="section-shell relative grid min-h-[560px] items-center gap-8 py-14 lg:min-h-[620px] lg:grid-cols-[1.05fr_0.95fr]">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          transition={{ duration: 0.65, ease: 'easeOut' }}
           className="max-w-xl"
         >
-          <p className="inline-flex rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
-            {siteConfig.instituteName} · {siteConfig.location.short}
+          <p className="text-sm font-semibold text-white/85">
+            English Speaking & Personality Development
           </p>
-          <p className="mt-6 text-sm tracking-wide text-white/60">{siteConfig.tagline}</p>
-          <h1 className="mt-4 text-4xl leading-[1.02] text-white sm:text-5xl lg:text-[3.7rem]">
-            {siteConfig.hero.heading}
+          <h1 className="mt-3 text-[2.5rem] leading-[1.05] text-white sm:text-5xl lg:text-[3.6rem]">
+            Speak Confidently,
+            <span className="mt-1 block">
+              Achieve <span className="text-gold">More</span>
+            </span>
           </h1>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg">
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-white/88 sm:text-lg">
             {siteConfig.hero.supporting}
           </p>
+          <p className="mt-3 text-sm font-semibold text-gold">{siteConfig.hero.heading}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button href="#contact" variant="gold" size="lg">
@@ -50,43 +56,45 @@ export function Hero() {
             href={demoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex text-sm text-white/65 underline-offset-4 hover:text-gold hover:underline"
+            className="mt-5 inline-flex text-sm text-white/80 underline-offset-4 hover:text-gold hover:underline"
           >
             Prefer WhatsApp? Book a free demo class
           </a>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.12 }}
-          className="relative"
+          transition={{ duration: 0.7, delay: 0.12 }}
+          className="hidden lg:block"
         >
-          <div className="absolute -inset-4 rounded-[2rem] bg-gold/10 blur-2xl" aria-hidden="true" />
-          <div className="relative overflow-hidden rounded-[1.8rem] border border-white/12 shadow-[0_40px_80px_-36px_rgba(0,0,0,0.85)]">
-            <img
-              src={siteConfig.hero.image}
-              alt={siteConfig.hero.imageAlt}
-              className="aspect-[4/5] w-full object-cover sm:aspect-[5/4] lg:aspect-[4/5]"
-              fetchPriority="high"
-              width={1400}
-              height={933}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#070b14] via-[#070b14]/20 to-transparent" />
-            <div className="absolute inset-x-4 bottom-4 grid gap-3 sm:grid-cols-3">
-              {siteConfig.hero.highlights.map((item, index) => {
-                const Icon = highlightIcons[index] ?? Sparkles
-                return (
-                  <div key={item} className="glass-card rounded-2xl p-3.5">
-                    <Icon className="h-4 w-4 text-gold" aria-hidden="true" />
-                    <p className="mt-2 text-xs leading-snug text-white/90 sm:text-[13px]">{item}</p>
-                  </div>
-                )
-              })}
-            </div>
+          <div className="ml-auto max-w-sm rounded-2xl border border-white/20 bg-white/95 p-5 text-navy shadow-[0_24px_50px_-28px_rgba(0,0,0,0.55)]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-dark">
+              KSA Classes · Bhandara
+            </p>
+            <p className="mt-2 text-lg font-extrabold leading-snug">{siteConfig.tagline}</p>
+            <ul className="mt-4 space-y-2">
+              {siteConfig.hero.highlights.map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm text-ink">
+                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </motion.div>
       </div>
+
+      <ul className="section-shell relative flex flex-wrap gap-2 pb-16 pr-16 lg:hidden">
+        {siteConfig.hero.highlights.map((item) => (
+          <li
+            key={item}
+            className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/90"
+          >
+            {item}
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

@@ -6,12 +6,10 @@ import { Button } from './ui/Button'
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('#home')
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 12)
       const ids = siteConfig.navItems.map((item) => item.href.slice(1))
       const current = ids.findLast((id) => {
         const el = document.getElementById(id)
@@ -32,30 +30,20 @@ export function Navbar() {
   }, [open])
 
   const closeMenu = () => setOpen(false)
-  const solid = scrolled || open
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid
-          ? 'border-b border-white/10 bg-[#070b14]/88 shadow-[0_16px_40px_-28px_rgba(0,0,0,0.8)] backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent'
-      }`}
-    >
-      <nav
-        className="section-shell flex h-[4.5rem] items-center gap-4 lg:gap-6"
-        aria-label="Primary"
-      >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-navy shadow-[0_10px_30px_-20px_rgba(8,26,51,0.9)]">
+      <nav className="section-shell flex h-[4.4rem] items-center gap-4 lg:gap-6" aria-label="Primary">
         <a href="#home" className="flex min-w-0 shrink items-center gap-3" onClick={closeMenu}>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-[11px] font-semibold tracking-[0.14em] text-gold">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold text-[11px] font-extrabold tracking-[0.08em] text-navy">
             KSA
           </span>
           <span className="min-w-0">
-            <span className="block truncate font-display text-xl leading-none text-white">
+            <span className="block truncate text-base font-extrabold leading-none text-white">
               {siteConfig.logoText}
             </span>
-            <span className="mt-1 hidden truncate text-[11px] uppercase tracking-[0.16em] text-white/50 xl:block">
-              {siteConfig.navSubtitle}
+            <span className="mt-1 hidden truncate text-[10px] font-medium uppercase tracking-[0.14em] text-white/60 xl:block">
+              Speak · Learn · Grow
             </span>
           </span>
         </a>
@@ -65,8 +53,8 @@ export function Navbar() {
             <li key={item.href} className="shrink-0">
               <a
                 href={item.href}
-                className={`inline-flex whitespace-nowrap px-2.5 py-2 text-[13px] font-medium tracking-wide transition ${
-                  active === item.href ? 'text-gold' : 'text-white/75 hover:text-white'
+                className={`inline-flex whitespace-nowrap px-2.5 py-2 text-[13px] font-semibold transition ${
+                  active === item.href ? 'text-gold' : 'text-white/85 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -84,7 +72,7 @@ export function Navbar() {
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white xl:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -102,7 +90,7 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="border-t border-white/10 bg-[#070b14] xl:hidden"
+            className="border-t border-white/10 bg-navy xl:hidden"
           >
             <ul className="section-shell flex flex-col gap-1 py-4">
               {siteConfig.navItems.map((item) => (
@@ -110,7 +98,7 @@ export function Navbar() {
                   <a
                     href={item.href}
                     onClick={closeMenu}
-                    className="block px-1 py-3 text-base font-medium text-white hover:text-gold"
+                    className="block px-1 py-3 text-base font-semibold text-white hover:text-gold"
                   >
                     {item.label}
                   </a>

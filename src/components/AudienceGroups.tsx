@@ -18,9 +18,17 @@ const iconMap: Record<AudienceGroup['icon'], LucideIcon> = {
   home: Home,
 }
 
+const tones = [
+  'bg-amber-50 text-amber-600',
+  'bg-sky-50 text-sky-600',
+  'bg-orange-50 text-orange-600',
+  'bg-violet-50 text-violet-600',
+  'bg-emerald-50 text-emerald-600',
+]
+
 export function AudienceGroups() {
   return (
-    <section id="for-everyone" className="bg-ice py-20 sm:py-28">
+    <section id="for-everyone" className="bg-white py-16 sm:py-20">
       <div className="section-shell">
         <SectionHeading
           eyebrow="Who Can Join"
@@ -28,7 +36,7 @@ export function AudienceGroups() {
           description={siteConfig.audiences.description}
         />
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           {siteConfig.audiences.groups.map((group, index) => {
             const Icon = iconMap[group.icon]
             return (
@@ -38,12 +46,12 @@ export function AudienceGroups() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: index * 0.04 }}
-                className="light-card flex h-full flex-col rounded-[1.4rem] p-5 transition duration-300 hover:-translate-y-1"
+                className="light-card flex h-full flex-col rounded-2xl p-5 transition duration-300 hover:-translate-y-1"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-navy text-gold">
-                  <Icon className="h-4 w-4" aria-hidden="true" />
+                <div className={`flex h-11 w-11 items-center justify-center rounded-full ${tones[index]}`}>
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 text-xl text-navy">{group.title}</h3>
+                <h3 className="mt-4 text-lg leading-snug text-navy">{group.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{group.description}</p>
                 <ul className="mt-4 space-y-2">
                   {group.highlights.map((item) => (

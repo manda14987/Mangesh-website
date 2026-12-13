@@ -110,11 +110,11 @@ export function Contact() {
   const labelClass = 'mb-1.5 block text-sm font-medium text-navy'
 
   return (
-    <section id="contact" className="bg-cream py-20 sm:py-28">
+    <section id="contact" className="bg-[#f4f7fb] py-16 sm:py-20">
       <div className="section-shell">
         <SectionHeading
           eyebrow="Contact Us"
-          title="Visit or Enquire at KSA Classes, Bhandara"
+          title="Let's Connect"
           description="KSA Classes is based in Bhandara City, Maharashtra. Reach out by phone, WhatsApp, or the enquiry form."
         />
 
@@ -381,8 +381,8 @@ export function Contact() {
                 </div>
               ) : null}
 
-              <Button type="submit" variant="primary" size="lg" className="w-full sm:w-auto">
-                Submit Enquiry
+              <Button type="submit" variant="gold" size="lg" className="w-full">
+                Send Message
               </Button>
             </form>
           </motion.div>

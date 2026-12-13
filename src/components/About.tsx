@@ -1,34 +1,33 @@
+import { Check } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { siteConfig } from '../config/siteConfig'
-import { SectionHeading } from './ui/SectionHeading'
+import { Button } from './ui/Button'
 
 export function About() {
   return (
-    <section id="about" className="bg-cream py-20 sm:py-28">
+    <section id="about" className="bg-[#f4f7fb] py-16 sm:py-20">
       <div className="section-shell">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+        <div className="grid items-stretch gap-6 lg:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.55 }}
-            className="relative"
+            className="relative min-h-[360px] overflow-hidden rounded-[1.6rem]"
           >
-            <div className="overflow-hidden rounded-[1.8rem] shadow-[0_30px_70px_-36px_rgba(16,24,42,0.55)]">
-              <img
-                src={siteConfig.about.image}
-                alt={siteConfig.about.imageAlt}
-                className="aspect-[4/5] w-full object-cover"
-                loading="lazy"
-                width={1200}
-                height={1500}
-              />
-            </div>
-            <div className="absolute -bottom-5 left-5 right-5 max-w-sm rounded-2xl border border-white/20 bg-[#10182a]/90 p-5 text-white shadow-xl backdrop-blur-md sm:left-8 sm:right-auto">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
+            <img
+              src={siteConfig.about.image}
+              alt={siteConfig.about.imageAlt}
+              className="h-full min-h-[360px] w-full object-cover"
+              loading="lazy"
+              width={1200}
+              height={900}
+            />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/80 to-transparent p-6">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
                 KSA Classes · Bhandara
               </p>
-              <p className="mt-2 text-sm leading-relaxed text-white/80">{siteConfig.about.focusCard}</p>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-white">{siteConfig.about.focusCard}</p>
             </div>
           </motion.div>
 
@@ -37,29 +36,30 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.55 }}
-            className="pt-6 lg:pt-0"
+            className="rounded-[1.6rem] bg-white p-7 shadow-[0_16px_36px_-24px_rgba(13,39,72,0.45)] sm:p-9"
           >
-            <SectionHeading
-              eyebrow="About Us"
-              title={siteConfig.about.heading}
-              description={siteConfig.about.intro}
-              align="left"
-            />
+            <p className="section-kicker">About KSA Classes</p>
+            <h2 className="mt-2 text-3xl leading-tight text-navy sm:text-4xl">{siteConfig.about.heading}</h2>
+            <span className="section-rule block" aria-hidden="true" />
+            <p className="mt-4 text-base leading-relaxed text-muted">{siteConfig.about.intro}</p>
+            <p className="mt-3 text-base leading-relaxed text-ink">{siteConfig.about.philosophy}</p>
 
-            <div className="light-card mt-8 rounded-2xl p-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-dark">
-                Learning philosophy
-              </p>
-              <p className="mt-2 text-base leading-relaxed text-ink">{siteConfig.about.philosophy}</p>
-            </div>
-
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-6 space-y-3">
               {siteConfig.about.points.map((point) => (
-                <li key={point} className="light-card rounded-2xl px-4 py-3 text-sm leading-relaxed text-ink">
+                <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-ink">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold/20 text-navy">
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
                   {point}
                 </li>
               ))}
             </ul>
+
+            <div className="mt-7">
+              <Button href="#courses" variant="primary">
+                Explore Our Courses
+              </Button>
+            </div>
           </motion.div>
         </div>
       </div>

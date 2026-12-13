@@ -22,6 +22,15 @@ const iconMap: Record<Course['icon'], LucideIcon> = {
   speaking: Mic2,
 }
 
+const toneMap: Record<Course['icon'], string> = {
+  beginner: 'bg-amber-50 text-amber-600',
+  intermediate: 'bg-sky-50 text-sky-600',
+  advanced: 'bg-orange-50 text-orange-600',
+  personality: 'bg-violet-50 text-violet-600',
+  interview: 'bg-emerald-50 text-emerald-600',
+  speaking: 'bg-rose-50 text-rose-600',
+}
+
 type CourseCardProps = {
   course: Course
   index?: number
@@ -37,30 +46,25 @@ export function CourseCard({ course, index = 0 }: CourseCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="glass-card group flex h-full flex-col rounded-[1.5rem] p-6 transition duration-300 hover:-translate-y-1 hover:border-gold/40"
+      className="light-card group flex h-full flex-col rounded-2xl p-6 transition duration-300 hover:-translate-y-1"
     >
-      <div className="mb-5 flex items-center justify-between">
-        <div className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/30 bg-gold/10 text-gold">
-          <Icon className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <span className="font-display text-2xl text-white/25">
-          {String(index + 1).padStart(2, '0')}
-        </span>
+      <div className={`flex h-12 w-12 items-center justify-center rounded-full ${toneMap[course.icon]}`}>
+        <Icon className="h-5 w-5" aria-hidden="true" />
       </div>
 
-      <h3 className="text-2xl text-white">{course.title}</h3>
-      <p className="mt-3 text-sm leading-relaxed text-white/65">{course.shortDescription}</p>
+      <h3 className="mt-4 text-xl leading-snug text-navy">{course.title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-muted">{course.shortDescription}</p>
 
-      <ul className="mt-5 flex-1 space-y-2">
+      <ul className="mt-4 flex-1 space-y-2">
         {course.highlights.map((item) => (
-          <li key={item} className="flex items-start gap-2.5 text-sm text-white/80">
+          <li key={item} className="flex items-start gap-2.5 text-sm text-ink">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
             <span>{item}</span>
           </li>
         ))}
       </ul>
 
-      <div className="mt-6 flex flex-col gap-2 pr-14 sm:flex-row sm:pr-0">
+      <div className="mt-6 flex flex-col gap-2 pr-[4.75rem] sm:flex-row sm:pr-0">
         <Button href="#contact" variant="gold" className="flex-1">
           Enquire Now
         </Button>
@@ -68,7 +72,7 @@ export function CourseCard({ course, index = 0 }: CourseCardProps) {
           href={enquireUrl}
           target="_blank"
           rel="noopener noreferrer"
-          variant="white"
+          variant="outline"
           className="flex-1"
         >
           Ask on WhatsApp

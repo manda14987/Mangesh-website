@@ -1,41 +1,57 @@
+import { Check } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { siteConfig } from '../config/siteConfig'
-import { SectionHeading } from './ui/SectionHeading'
 
 export function Methodology() {
   return (
-    <section id="methodology" className="relative overflow-hidden bg-[#0c1220] py-20 sm:py-28">
-      <div className="pointer-events-none absolute left-0 top-20 h-64 w-64 rounded-full bg-gold/10 blur-[90px]" aria-hidden="true" />
-      <div className="section-shell relative">
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <SectionHeading
-            eyebrow="Learning Experience"
-            title="How Students Learn and Improve Communication"
-            description="Every learner follows a structured process that balances guided instruction with consistent speaking practice, so communication skills improve through use."
-            align="left"
-            light
-          />
+    <section id="methodology" className="bg-white py-16 sm:py-20">
+      <div className="section-shell">
+        <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="overflow-hidden rounded-[1.6rem]">
+            <img
+              src="/images/learning.jpg"
+              alt="Learners practising conversation together"
+              className="aspect-[4/3] w-full object-cover"
+              loading="lazy"
+              width={1200}
+              height={900}
+            />
+          </div>
 
-          <ol className="space-y-4">
-            {siteConfig.methodology.map((step, index) => (
-              <motion.li
-                key={step.step}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.4, delay: index * 0.06 }}
-                className="glass-card grid grid-cols-[4.5rem_1fr] gap-4 rounded-2xl p-5"
-              >
-                <span className="font-display text-3xl text-gold">{step.step}</span>
-                <div>
-                  <h3 className="text-2xl text-white">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65 sm:text-base">
-                    {step.description}
-                  </p>
-                </div>
-              </motion.li>
-            ))}
-          </ol>
+          <div>
+            <p className="section-kicker">The KSA Learning Experience</p>
+            <h2 className="mt-2 text-3xl leading-tight text-navy sm:text-4xl">
+              How Students Learn and Improve Communication
+            </h2>
+            <span className="section-rule block" aria-hidden="true" />
+            <p className="mt-4 text-base leading-relaxed text-muted">
+              Every learner follows a structured process that balances guided instruction with
+              consistent speaking practice, so communication skills improve through use.
+            </p>
+
+            <ol className="mt-6 grid gap-3 sm:grid-cols-2">
+              {siteConfig.methodology.map((step, index) => (
+                <motion.li
+                  key={step.step}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.4, delay: index * 0.06 }}
+                  className="rounded-2xl border border-navy/8 bg-[#f7f9fc] p-4"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold text-navy">
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <h3 className="text-lg text-navy">
+                      {step.step} {step.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
+                </motion.li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

@@ -105,9 +105,8 @@ export const siteConfig = {
       'Whether you are a student, job seeker, working professional, or homemaker, KSA Classes helps you improve your English communication, develop confidence, and build a better personality.',
     primaryCta: 'Enquire Now',
     secondaryCta: 'Explore Our Courses',
-    image:
-      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=75',
-    imageAlt: 'Learners practising spoken English communication in a classroom setting',
+    image: '/images/hero.jpg',
+    imageAlt: 'A presenter speaking with a small group during a practice session',
     highlights: [
       'Courses for All Age Groups',
       'Practical English Communication',
@@ -129,9 +128,8 @@ export const siteConfig = {
       'Confidence-building exercises that improve presence and clarity',
       'A supportive learning environment that welcomes every age group',
     ],
-    image:
-      'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1200&q=75',
-    imageAlt: 'Interactive communication training session at a learning institute',
+    image: '/images/about.jpg',
+    imageAlt: 'Young learners smiling together outdoors',
     focusCard:
       'English communication and personality growth for learners of all ages in Bhandara.',
     /** Editable placeholders — replace with real institute details when available */

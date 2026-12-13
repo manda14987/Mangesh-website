@@ -25,12 +25,12 @@ type ButtonProps = ButtonAsButton | ButtonAsLink
 const variantClasses: Record<Variant, string> = {
   primary: 'bg-navy text-white hover:bg-navy-deep border border-transparent',
   secondary: 'bg-navy text-white hover:bg-navy-deep border border-transparent',
-  gold: 'bg-gold text-navy-deep hover:bg-gold-dark border border-transparent font-semibold gold-glow',
+  gold: 'bg-gold text-navy-deep hover:bg-gold-dark border border-transparent font-bold gold-glow',
   outline:
     'bg-transparent text-navy border border-navy/15 hover:border-navy hover:bg-navy hover:text-white',
   ghost: 'bg-transparent text-navy hover:bg-ice border border-transparent',
   white:
-    'bg-white/8 text-white border border-white/20 hover:bg-white hover:text-navy-deep backdrop-blur-md',
+    'bg-transparent text-white border border-white/70 hover:bg-white hover:text-navy',
 }
 
 const sizeClasses: Record<Size, string> = {
@@ -40,7 +40,7 @@ const sizeClasses: Record<Size, string> = {
 }
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-wide transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed'
+  'inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-wide transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed'
 
 export function Button(props: ButtonProps) {
   const {
