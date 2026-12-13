@@ -59,8 +59,8 @@ export const siteConfig = {
     "Mangesh Badwaik Sir's KSA Classes is an English Spoken and Personality Development Institute in Bhandara. KSA stands for Knowledge, Skills, Ability. The classes help people of all ages improve their English communication, confidence, personality, and professional skills.",
 
   contact: {
-    phone: '8600454904',
-    phoneHref: '+918600454904',
+    phone: '8408897624',
+    phoneHref: '+918408897624',
     /** Digits only, with country code — used for wa.me links */
     whatsappNumber: '918408897624',
     whatsappDisplay: '8408897624',
