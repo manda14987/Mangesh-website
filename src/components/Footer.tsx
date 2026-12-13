@@ -82,7 +82,7 @@ export function Footer() {
             <li>{siteConfig.contact.email}</li>
             <li>
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-gold hover:text-white">
-                Chat on WhatsApp
+                WhatsApp {siteConfig.contact.whatsappDisplay}
               </a>
             </li>
           </ul>

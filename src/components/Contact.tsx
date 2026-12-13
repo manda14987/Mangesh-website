@@ -170,7 +170,7 @@ export function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Enquire on WhatsApp
+                      {siteConfig.contact.whatsappDisplay}
                     </a>
                   </div>
                 </li>

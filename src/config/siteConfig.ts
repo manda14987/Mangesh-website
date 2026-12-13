@@ -60,7 +60,8 @@ export const siteConfig = {
     /** Keep as placeholder until a real number is provided */
     phone: '[Phone Number]',
     /** Digits only, with country code — used for wa.me links */
-    whatsappNumber: '91XXXXXXXXXX',
+    whatsappNumber: '918408897624',
+    whatsappDisplay: '8408897624',
     email: '[Email Address]',
     /** Street-level details stay configurable until confirmed */
     address: '[Street / Landmark], Bhandara City, Maharashtra, India',
